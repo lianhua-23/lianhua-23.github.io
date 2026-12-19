@@ -1,0 +1,16 @@
+/* 研效工坊 独立版补充样式（原构建未包含的自定义工具类） */
+@media (min-width:1280px){
+  .xl\:col-span-1{grid-column:span 1/span 1}
+  .xl\:col-span-11{grid-column:span 11/span 11}
+}
+.max-w-\[168px\]{max-width:168px}
+.max-w-\[92px\]{max-width:92px}
+.max-w-\[90px\]{max-width:90px}
+.max-w-\[100px\]{max-width:100px}
+.tracking-\[0\.2em\]{letter-spacing:.2em}
+.text-\[9px\]{font-size:9px}
+.text-\[10px\]{font-size:10px}
+.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}
+.hover\:bg-primary\/5:hover{background-color:hsl(var(--primary) / .05)}
+.yxs-pop{position:absolute;right:0;bottom:calc(100% + 8px);z-index:60;width:288px;max-height:min(420px,60vh);overflow-y:auto}
+.yxs-hl{box-shadow:0 0 0 2px hsl(var(--primary) / .7);border-radius:1rem}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta name="keywords" content="" />
+    <meta itemprop="image" content="https://job-manager-artifacts-online.cdn.bcebos.com/prod/artifacts/f3c6edf9-4d09-403f-bd95-3711ed98c11d/app-gj3c5df5t88x_web_1797654942790.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="研效工坊需求文档" />
+    <meta name="twitter:description" content="研效工坊是一款面向科创竞赛学生与独立开发者的Web端OPC协同工作台，纯前端离线运行，内置5角色智能体中枢替代多岗位，提供需求拆解、原型、代码、测试及答辩等全链路研发工具矩阵与项目资产管理。" />
+    <meta name="twitter:image" content="https://job-manager-artifacts-online.cdn.bcebos.com/prod/artifacts/f3c6edf9-4d09-403f-bd95-3711ed98c11d/app-gj3c5df5t88x_web_1797654942790.png" />
+    <meta name="twitter:url" content="https://app-gj3c5df5t88x.miaoda.online" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>研效工坊 · OPC 科创研发协同工作台</title>
+    <meta name="description" content="研效工坊（OPC 科创研发协同工作台）—— 基于五角色智能体协同的高校科创单兵研发工作台，覆盖需求拆解、原型设计、代码工作台、测试校验、规范文档与答辩物料全链路。" />
+    <meta property="og:title" content="研效工坊 · OPC 科创研发协同工作台" />
+    <meta property="og:description" content="OPC 一人即团队 · 五智能体协同研发工作台，支持纯前端离线持久化。" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="https://job-manager-artifacts-online.cdn.bcebos.com/prod/artifacts/f3c6edf9-4d09-403f-bd95-3711ed98c11d/app-gj3c5df5t88x_web_1797654942790.png" />
+    <script type="module" crossorigin src="./assets/index.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index.css">
+    <link rel="stylesheet" href="./assets/fork.css">
+    <script>
+              (function () {
+                const redirect = new URLSearchParams(location.search).get('redirect');
+                if (redirect && redirect !== location.pathname) {
+                  history.replaceState(null, '', redirect);
+                }
+              })();
+            </script>
+    <link rel="stylesheet" id="fonts-code" crossorigin="anonymous" href="https://miaoda-font.cdn.bcebos.com/static/font_v1/fonts-code.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script id="md-click">
+              window.mdClick = e => {
+                const target = e.target;
+                const {href, target: linkTarget} = target.dataset;
+                const appType = 'web';
+                const isBlank = linkTarget === '_blank';
+
+                if (!href) return;
+
+                e.stopPropagation();
+                e.preventDefault();
+
+                // 外部链接或新窗口打开
+                if (isBlank || href.startsWith('http')) {
+                  let finalHref = href;
+                  if (appType === 'miniapp' && !href.startsWith('http')) {
+                    finalHref = window.location.href.split('#')[0] + '#/' + href;
+                  }
+                  window.open(finalHref, linkTarget || '_self');
+                  return;
+                }
+
+                // 内部路由跳转
+                const finalHref = href.startsWith('/') ? href : '/' + href;
+                if (appType === 'miniapp') {
+                  window.location.hash = finalHref;
+                  window.dispatchEvent(new HashChangeEvent('hashchange'));
+                } else {
+                  window.history.pushState({}, '', finalHref);
+                  window.dispatchEvent(new Event('popstate'));
+                }
+              };
+              document.addEventListener('click', window.mdClick, true);
+            </script>
+    <script id="iframe-onerror-catcher">
+              const observer = new PerformanceObserver((list) => {
+                list.getEntries().forEach((entry) => {
+                  if (entry.initiatorType === 'script' && entry.responseStatus >= 400) {
+                    window.parent.postMessage({
+                      type: "RESOURCE_LOAD_ERROR",
+                      name: entry.name,
+                      status: entry.responseStatus
+                    }, "*");
+                    console.warn('[iframe-error] Resource failed:', entry.name, entry.responseStatus);
+                  }
+                });
+              });
+              observer.observe({ type: 'resource', buffered: true });
+            </script>
+
+</body>
+</html>
